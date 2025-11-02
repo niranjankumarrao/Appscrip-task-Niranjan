@@ -1,0 +1,34 @@
+:root {
+  --max-width: 1200px;
+  --gap: 18px;
+  --muted: #6b7280;
+}
+* { box-sizing: border-box; }
+body { font-family: Inter, Roboto, Arial, sans-serif; margin: 0; color: #111; background: #fff; }
+.site-header { background: #fff; border-bottom: 1px solid #eee; position: sticky; top: 0; z-index: 10; }
+.header-inner { max-width: var(--max-width); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 16px; }
+.logo { font-weight: 700; }
+.main-nav a { margin-right: 12px; text-decoration: none; color: var(--muted); font-size: 14px; }
+.search-area input { padding: 8px 10px; border-radius: 4px; border: 1px solid #ddd; }
+.container { max-width: var(--max-width); margin: 24px auto; display: grid; grid-template-columns: 250px 1fr; gap: var(--gap); padding: 0 16px; }
+.filters-area { padding: 8px; }
+.products-area h1 { margin: 0 0 12px 0; font-size: 28px; }
+.product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.product-card { border: 1px solid #f0f0f0; padding: 12px; background: #fff; display: flex; flex-direction: column; }
+.product-image { height: 220px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.product-image img { max-height: 100%; max-width: 100%; object-fit: contain; }
+.product-title { font-size: 16px; margin: 8px 0 4px 0; }
+.product-price { color: #111; font-weight: 600; margin: 0 0 8px 0; }
+.product-desc { font-size: 13px; color: var(--muted); margin: 0 0 12px 0; }
+.btn { padding: 8px 12px; border: none; background: #111; color: #fff; border-radius: 4px; cursor: pointer; }
+.site-footer { background: #0b0b0b; color: #fff; padding: 24px 0; margin-top: 32px; }
+.footer-inner { max-width: var(--max-width); margin: 0 auto; padding: 0 16px; }
+@media (max-width: 1024px) {
+  .product-grid { grid-template-columns: repeat(2, 1fr); }
+  .container { grid-template-columns: 200px 1fr; }
+}
+@media (max-width: 640px) {
+  .container { grid-template-columns: 1fr; padding: 0 12px; }
+  .filters-area { order: 2; }
+  .product-grid { grid-template-columns: 1fr; }
+}
